@@ -243,7 +243,7 @@ export class WebDriverAgent {
 		const acceptedTypes = ["TextField", "Button", "Switch", "Icon", "SearchField", "StaticText", "Image"];
 
 		if (acceptedTypes.includes(source.type)) {
-			if (source.isVisible === "1" && this.isVisible(source.rect)) {
+			if (source.isVisible !== "0" && this.isVisible(source.rect)) {
 				if (source.label !== null || source.name !== null || source.rawIdentifier !== null) {
 					output.push({
 						type: source.type,
@@ -272,7 +272,7 @@ export class WebDriverAgent {
 	}
 
 	public async getPageSource(): Promise<SourceTree> {
-		const url = `http://${this.host}:${this.port}/source/?format=json`;
+		const url = `http://${this.host}:${this.port}/source/?format=json&excluded_attributes=visible,accessible,focused,hittable,index,bundleId,processId,placeholderValue,nativeFrame,traits,minValue,maxValue,customActions`;
 		const response = await fetch(url);
 		const json = await response.json();
 		return json as SourceTree;
